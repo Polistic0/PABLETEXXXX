@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Shop - Variedade e Bons Preços Online</title>
+    <style>
+/* Conteúdo de style.css */
+:root {
+    --primary-color: #5E35B1; /* Cor principal, baseada no roxo do BMC */
+    --secondary-color: #FFC107; /* Cor secundária, para destaque */
+    --text-color: #333;
+    --light-bg: #f4f4f4;
+    --white: #ffffff;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 15px 0;
+    box-shadow: var(--shadow);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#search-input {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    width: 200px;
+}
+
+#search-button {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: #ffb300;
+}
+
+.btn-login, .btn-cart {
+    text-decoration: none;
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: 1px solid var(--white);
+    transition: background-color 0.3s;
+}
+
+.btn-login:hover, .btn-cart:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--light-bg);
+    padding: 60px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 5px;
+    transition: opacity 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+/* Product Grid */
+#destaques h3 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.product-card {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-card h4 {
+    min-height: 40px; /* Garante que o título não fique muito pequeno sem a imagem */
+}
+
+.product-card h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.product-card .price {
+    font-size: 20px;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn-add-cart {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-add-cart:hover {
+    background-color: #4a2a8a;
+}
+
+/* Value Proposition Section */
+.value-prop {
+    background-color: var(--light-bg);
+    padding: 40px 0;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.value-prop h3 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.value-prop .value-item {
+    display: inline-block;
+    width: 30%;
+    margin: 0 1.5%;
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    vertical-align: top;
+}
+
+.value-item h4 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+/* Estilos para as novas páginas */
+.content-section {
+    padding: 30px 0;
+}
+
+.content-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.content-section h3 {
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.category-card {
+    background-color: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.category-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.category-card ul {
+    list-style: none;
+}
+
+.category-card ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    display: block;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.category-card ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Estilos de Formulário */
+#vender-form, #contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--white);
+}
+
+#vender-form label, #contato-form label {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+#vender-form input[type="text"],
+#vender-form input[type="email"],
+#vender-form textarea,
+#contato-form input[type="text"],
+#contato-form input[type="email"],
+#contato-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+#vender-form button, #contato-form button {
+    align-self: flex-start;
+}
+
+/* Estilos FAQ */
+.faq-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+.faq-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--text-color);
+    color: var(--white);
+    padding: 30px 0;
+    font-size: 14px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-links, .footer-contact {
+    width: 45%;
+}
+
+.footer-links h4 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li a {
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-links ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    margin-bottom: 5px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    .user-actions {
+        margin-top: 15px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #search-input {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .value-prop .value-item {
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links, .footer-contact {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .btn-login, .btn-cart {
+        padding: 8px 10px;
+    }
+}
+
+/* Estilos para SPA */
+.page-section {
+    display: none; /* Esconde todas as seções por padrão */
+}
+
+.page-section.active {
+    display: block; /* Mostra apenas a seção ativa */
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Wiki Shop</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" onclick="showPage('home')">Início</a></li>
+                    <li><a href="#categorias" onclick="showPage('categorias')">Categorias</a></li>
+                    <li><a href="#vender" onclick="showPage('vender')">Vender</a></li>
+                    <li><a href="#ajuda" onclick="showPage('ajuda')">Ajuda</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <input type="text" id="search-input" placeholder="Buscar produtos...">
+                <button id="search-button">Buscar</button>
+                <a href="#login" class="btn-login">Entrar</a>
+                <a href="#carrinho" class="btn-cart">Carrinho (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- PÁGINA INÍCIO (HOME) -->
+        <section id="home" class="page-section active">
+            <section id="hero" class="hero">
+                <h2>Maior Variedade e Preços Acessíveis</h2>
+                <p>O seu marketplace de confiança para Pequenas e Médias Empresas e Empreendedores.</p>
+                <a href="#categorias" onclick="showPage('categorias')" class="btn-primary">Comece a Comprar</a>
+                <a href="#vender" onclick="showPage('vender')" class="btn-secondary">Comece a Vender</a>
+            </section>
+
+            <section id="destaques" class="product-grid">
+                <h3>Produtos em Destaque</h3>
+                <!-- Produtos serão injetados aqui pelo JavaScript -->
+                <div id="product-list" class="grid">
+                    <!-- Exemplo de produto estático para estrutura -->
+                    <div class="product-card">
+                        <h4>Nome do Produto</h4>
+                        <p class="price">R$ 99,90</p>
+                        <button class="btn-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="proposta-valor" class="value-prop">
+                <h3>Nossa Proposta de Valor</h3>
+                <div class="value-item">
+                    <h4>Sistema de Garantia e Proteção</h4>
+                    <p>Transações seguras para comprador e vendedor, garantindo a confiança na plataforma.</p>
+                </div>
+                <div class="value-item">
+                    <h4>Relacionamento e Suporte</h4>
+                    <p>Equipe de Mediação e Resolução de Disputas para um ambiente de negócios justo.</p>
+                </div>
+                <div class="value-item">
+                    <h4>Foco em PMEs e Empreendedores</h4>
+                    <p>Oportunidade para pequenos negócios alcançarem um público maior com variedade e bons preços.</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- PÁGINA CATEGORIAS -->
+        <section id="categorias" class="page-section content-section">
+            <h2>Todas as Categorias</h2>
+            <p>Explore a variedade de produtos e serviços oferecidos por Pequenas e Médias Empresas e Empreendedores.</p>
+            
+            <div class="category-grid">
+                <div class="category-card">
+                    <h3>Empreendedorismo e Negócios</h3>
+                    <ul>
+                        <li><a href="#">Livros e Ebooks</a></li>
+                        <li><a href="#">Consultoria</a></li>
+                        <li><a href="#">Cursos Online</a></li>
+                    </ul>
+                </div>
+                <div class="category-card">
+                    <h3>Artesanato e Hobbies</h3>
+                    <ul>
+                        <li><a href="#">Materiais e Ferramentas</a></li>
+                        <li><a href="#">Produtos Feitos à Mão</a></li>
+                        <li><a href="#">Aulas e Workshops</a></li>
+                    </ul>
+                </div>
+                <div class="category-card">
+                    <h3>Embalagens e Logística</h3>
+                    <ul>
+                        <li><a href="#">Embalagens Personalizadas</a></li>
+                        <li><a href="#">Serviços de Envio</a></li>
+                        <li><a href="#">Materiais de Proteção</a></li>
+                    </ul>
+                </div>
+                <div class="category-card">
+                    <h3>Serviços Digitais</h3>
+                    <ul>
+                        <li><a href="#">Design Gráfico</a></li>
+                        <li><a href="#">Desenvolvimento Web</a></li>
+                        <li><a href="#">Marketing Digital</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA VENDER -->
+        <section id="vender" class="page-section content-section">
+            <h2>Venda na Wiki Shop</h2>
+            <p>Seja um Empreendedor de sucesso! Nossa plataforma é focada em Pequenas e Médias Empresas (PMEs) e Empreendedores, oferecendo um canal de vendas com grande alcance.</p>
+
+            <h3>Vantagens de Vender Conosco</h3>
+            <ul>
+                <li>**Alcance:** Exponha seus produtos a um grande público que busca variedade e bons preços.</li>
+                <li>**Segurança:** Sistema de garantia e proteção ao vendedor.</li>
+                <li>**Suporte:** Equipe de Mediação e Resolução de Disputas.</li>
+                <li>**Recursos:** Venda de destaque e anúncios pagos para impulsionar suas vendas (Fonte de Receita).</li>
+                <li>**Parcerias:** Acesso a transportadoras e processadores de pagamento (Parcerias Principais).</li>
+            </ul>
+
+            <h3>Como Começar a Vender</h3>
+            <form id="vender-form">
+                <label for="nome-empresa">Nome da Empresa/Empreendedor:</label>
+                <input type="text" id="nome-empresa" name="nome-empresa" required>
+
+                <label for="email-vendedor">E-mail de Contato:</label>
+                <input type="email" id="email-vendedor" name="email-vendedor" required>
+
+                <label for="tipo-produto">Tipo de Produto/Serviço que Deseja Vender:</label>
+                <textarea id="tipo-produto" name="tipo-produto" rows="4" required></textarea>
+
+                <button type="submit" class="btn-primary">Enviar Proposta de Venda</button>
+            </form>
+            <p id="form-message" style="margin-top: 15px; display: none; color: var(--primary-color); font-weight: bold;">Sua proposta foi enviada com sucesso! Entraremos em contato em breve.</p>
+        </section>
+
+        <!-- PÁGINA AJUDA -->
+        <section id="ajuda" class="page-section content-section">
+            <h2>Central de Ajuda e Suporte</h2>
+            <p>Nossa **Equipe de Mediação e Resolução de Disputas** está pronta para ajudar você. Encontre respostas para suas dúvidas ou entre em contato conosco.</p>
+
+            <h3>Perguntas Frequentes (FAQ)</h3>
+            <div class="faq-item">
+                <h4>Como funciona o Sistema de Garantia/Proteção?</h4>
+                <p>Garantimos a segurança das transações. O pagamento só é liberado ao vendedor após a confirmação de recebimento do produto pelo comprador, conforme nossa política de proteção.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Como posso entrar em contato com a Equipe de Mediação?</h4>
+                <p>Se você tiver um problema com uma compra ou venda, abra uma disputa através do painel do usuário. Nossa equipe entrará em contato para mediar a situação.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Quais são os canais de atendimento?</h4>
+                <p>Atualmente, o suporte é oferecido via Website. Em breve, teremos um Aplicativo Móvel (App) para facilitar o atendimento.</p>
+            </div>
+
+            <h3>Fale Conosco</h3>
+            <form id="contato-form">
+                <label for="nome-contato">Seu Nome:</label>
+                <input type="text" id="nome-contato" name="nome-contato" required>
+
+                <label for="email-contato">Seu E-mail:</label>
+                <input type="email" id="email-contato" name="email-contato" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+
+                <button type="submit" class="btn-primary">Enviar Mensagem</button>
+            </form>
+            <p id="contato-message" style="margin-top: 15px; display: none; color: var(--primary-color); font-weight: bold;">Sua mensagem foi enviada! Responderemos o mais breve possível.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <h4>Wiki Shop</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#termos">Termos de Uso</a></li>
+                    <li><a href="#privacidade">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Canais de Atendimento</h4>
+                <p>Website e Aplicativo Móvel (em breve).</p>
+                <p>&copy; 2025 Wiki Shop. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Conteúdo de script.js
+// Dados de produtos simulados baseados no conceito "Wiki Shop"
+const products = [
+    { id: 1, name: "Livro de Empreendedorismo para PMEs", price: 49.90 },
+    { id: 2, name: "Kit de Ferramentas para Artesanato", price: 129.90 },
+    { id: 3, name: "Consultoria de Marketing Digital (1h)", price: 199.00 },
+    { id: 4, name: "Ebook: Guia de Vendas Online", price: 29.90 },
+    { id: 5, name: "Embalagens Personalizadas (Pacote 50)", price: 79.50 },
+    { id: 6, name: "Curso Online: Finanças para Iniciantes", price: 99.90 },
+];
+
+let cart = [];
+
+// Função para renderizar a lista de produtos
+function renderProducts(productList) {
+    const productListDiv = document.getElementById('product-list');
+    productListDiv.innerHTML = ''; // Limpa a lista existente
+
+    productList.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+            <h4>${product.name}</h4>
+            <p class="price">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+            <button class="btn-add-cart" data-id="${product.id}">Adicionar ao Carrinho</button>
+        `;
+        productListDiv.appendChild(productCard);
+    });
+
+    // Adiciona event listeners para os botões "Adicionar ao Carrinho"
+    document.querySelectorAll('.btn-add-cart').forEach(button => {
+        button.addEventListener('click', addToCart);
+    });
+}
+
+// Função para adicionar produto ao carrinho
+function addToCart(event) {
+    const productId = parseInt(event.target.dataset.id);
+    const product = products.find(p => p.id === productId);
+
+    if (product) {
+        cart.push(product);
+        updateCartCount();
+        alert(`${product.name} adicionado ao carrinho!`);
+    }
+}
+
+// Função para atualizar o contador do carrinho no header
+function updateCartCount() {
+    const cartButton = document.querySelector('.btn-cart');
+    cartButton.textContent = `Carrinho (${cart.length})`;
+}
+
+// Função de busca
+function handleSearch() {
+    const searchInput = document.getElementById('search-input').value.toLowerCase();
+    const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(searchInput)
+    );
+    renderProducts(filteredProducts);
+}
+
+// Função para mostrar a página correta (SPA)
+function showPage(pageId) {
+    document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+
+    // Se for a página inicial, renderiza os produtos
+    if (pageId === 'home') {
+        renderProducts(products);
+    }
+}
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', () => {
+    // Renderiza produtos apenas na página inicial (que é a ativa por padrão)
+    if (document.getElementById('product-list')) {
+        renderProducts(products);
+    }
+
+    // Adiciona event listener para o botão de busca
+    const searchButton = document.getElementById('search-button');
+    if (searchButton) {
+        searchButton.addEventListener('click', handleSearch);
+    }
+
+    // Adiciona event listener para a tecla Enter no campo de busca
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+    }
+
+    // Atualiza o contador do carrinho
+    updateCartCount();
+
+    // Funcionalidade de formulário na página Vender
+    const venderForm = document.getElementById('vender-form');
+    if (venderForm) {
+        venderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simula o envio do formulário
+            document.getElementById('form-message').style.display = 'block';
+            venderForm.reset();
+            setTimeout(() => {
+                document.getElementById('form-message').style.display = 'none';
+            }, 5000);
+        });
+    }
+
+    // Funcionalidade de formulário na página Ajuda
+    const contatoForm = document.getElementById('contato-form');
+    if (contatoForm) {
+        contatoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simula o envio do formulário
+            document.getElementById('contato-message').style.display = 'block';
+            contatoForm.reset();
+            setTimeout(() => {
+                document.getElementById('contato-message').style.display = 'none';
+            }, 5000);
+        });
+    }
+});
+    </script>
+</body>
+</html>
